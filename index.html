@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENTLEMAN AI - 모태솔로 탈출 AI 스타일링 &amp; 그루밍 컨설팅</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#090D16',
+                        },
+                        gold: {
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B59224',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        /* 비포 애프터 슬라이더 커스텀 스타일 */
+        .comparison-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .comparison-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .before-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            border-right: 3px solid #D4AF37;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.35);
+            z-index: 2;
+        }
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 44px;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slider-button {
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            background: #0F172A;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease;
+        }
+        .slider-handle:hover .slider-button,
+        .slider-handle:active .slider-button {
+            transform: scale(1.1);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+        }
+        .glow-btn {
+            animation: pulseGlow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-900">
+
+    <!-- 상단 네비게이션 -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-extrabold text-lg shadow-md">
+                    G
+                </div>
+                <div>
+                    <span class="font-extrabold tracking-tight text-lg text-white">GENTLEMAN</span>
+                    <span class="text-gold-400 font-bold text-xs ml-1 px-1.5 py-0.5 rounded bg-slate-800 border border-gold-500/30">AI LAB</span>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-gold-400"></i>
+                <span class="hidden sm:inline">모태솔로 탈출 퍼스널 이미지 메이킹</span>
+                <span class="sm:hidden">AI 이미지 컨설팅</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 배너 -->
+    <section class="bg-gradient-to-b from-navy-900 via-navy-900 to-slate-900 text-white pt-10 pb-14 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-gold-400 text-xs sm:text-sm font-semibold mb-5">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>비포 &amp; 애프터 AI 시뮬레이션 + 실전 변신 로드맵</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                당신의 숨겨진 <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">호감형 비주얼</span>을<br class="hidden sm:inline"> 지금 바로 확인하세요
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                얼굴, 상반신 또는 전신 사진을 업로드하면 본연의 인상은 유지한 채 가장 세련되고 호감 가는 애프터 모습으로 변환해 드립니다. 피부결·헤어·패션·자세까지 현실에서 똑같이 변신하는 체계적 가이드를 받아보세요.
+            </p>
+        </div>
+    </section>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 -mt-8 pb-20 space-y-8">
+
+        <!-- STEP 1: 사진 업로드 및 옵션 설정 카드 -->
+        <section id="upload-section" class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-600">STEP 01</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-navy-900">현재 사진 업로드 &amp; 목표 스타일 설정</h2>
+                </div>
+                <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full self-start sm:self-auto">
+                    <i class="fa-solid fa-shield-halved text-navy-800 mr-1"></i> 사진은 분석 후 즉시 파기되며 저장되지 않습니다
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+                <!-- 좌측: 사진 드래그 & 드롭 업로더 -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <label class="block text-sm font-bold text-slate-700 mb-2">내 사진 업로드 (얼굴 / 상반신 / 전신)</label>
+                    <div id="drop-zone" class="relative flex-1 min-h-[260px] sm:min-h-[300px] border-2 border-dashed border-slate-300 hover:border-gold-500 rounded-2xl bg-slate-50 hover:bg-amber-50/20 transition-all cursor-pointer flex flex-col items-center justify-center p-6 text-center group">
+                        <input type="file" id="photo-input" accept="image/*" class="hidden">
+
+                        <!-- 업로드 전 안내 -->
+                        <div id="upload-placeholder" class="space-y-3">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-camera-retro"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-navy-900 text-base">클릭하여 사진 선택 또는 드래그</p>
+                                <p class="text-xs text-slate-500 mt-1">정면이 잘 나온 밝은 사진일수록 정확도가 높아집니다<br>(JPG, PNG, WEBP 지원)</p>
+                            </div>
+                            <span class="inline-block mt-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                갤러리 / 파일 열기
+                            </span>
+                        </div>
+
+                        <!-- 업로드 후 미리보기 -->
+                        <div id="preview-container" class="hidden w-full h-full flex flex-col items-center justify-center">
+                            <div class="relative w-full max-h-[270px] overflow-hidden rounded-xl shadow-md border border-slate-200 bg-slate-900 flex items-center justify-center">
+                                <img id="image-preview" src="" alt="업로드된 원본 사진" class="max-h-[270px] w-auto object-contain">
+                                <button type="button" id="change-photo-btn" class="absolute bottom-2.5 right-2.5 bg-navy-900/90 hover:bg-navy-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i> 사진 변경
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 사진이 없을 때 바로 체험할 수 있는 샘플 모델 버튼 -->
+                    <div class="mt-3 flex items-center justify-between bg-slate-100/80 px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                        <span class="text-xs text-slate-600 font-medium">
+                            <i class="fa-solid fa-bolt text-gold-600 mr-1"></i> 지금 올릴 사진이 없으신가요?
+                        </span>
+                        <button type="button" id="use-sample-btn" class="text-xs font-bold text-navy-900 hover:text-gold-600 underline underline-offset-2 cursor-pointer">
+                            샘플 사진으로 바로 테스트
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 우측: 분석 옵션 및 변환 실행 -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-5">
+                        <!-- 1. 사진 유형 선택 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">1. 업로드한 사진 유형</label>
+                            <div class="grid grid-cols-3 gap-2.5" id="photo-type-group" role="radiogroup" aria-label="업로드한 사진 유형">
+                                <button type="button" role="radio" aria-checked="true" data-value="얼굴 위주" onclick="selectPhotoType(this, '얼굴 위주')" class="photo-type-btn active py-3 px-2 rounded-xl border-2 border-navy-900 bg-navy-900 text-white font-semibold text-xs sm:text-sm flex flex-col items-center gap-1 transition-all cursor-pointer select-none">
+                                    <i class="fa-regular fa-face-smile text-base pointer-events-none"></i>
+                                    <span class="pointer-events-none">얼굴 위주</span>
+                                </button>
+                                <button type="button" role="radio" aria-checked="false" data-value="상반신" onclick="selectPhotoType(this, '상반신')" class="photo-type-btn py-3 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 font-semibold text-xs sm:text-sm flex flex-col items-center gap-1 transition-all cursor-pointer select-none">
+                                    <i class="fa-solid fa-user-tie text-base pointer-events-none"></i>
+                                    <span class="pointer-events-none">상반신</span>
+                                </button>
+                                <button type="button" role="radio" aria-checked="false" data-value="전신" onclick="selectPhotoType(this, '전신')" class="photo-type-btn py-3 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 font-semibold text-xs sm:text-sm flex flex-col items-center gap-1 transition-all cursor-pointer select-none">
+                                    <i class="fa-solid fa-person text-base pointer-events-none"></i>
+                                    <span class="pointer-events-none">전신</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. 추구하는 호감형 이미지 스타일 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">2. 추구하는 호감형 이미지 스타일</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="style-group" role="radiogroup" aria-label="추구하는 호감형 이미지 스타일">
+                                <button type="button" role="radio" aria-checked="true" data-value="댄디 &amp; 깔끔함" onclick="selectStyleOption(this, '댄디 &amp; 깔끔함')" class="style-btn active p-3 rounded-xl border-2 border-navy-900 bg-slate-900/5 text-left transition-all cursor-pointer select-none">
+                                    <div class="flex items-center justify-between pointer-events-none">
+                                        <span class="font-bold text-navy-900 text-sm">✨ 댄디 &amp; 깔끔함</span>
+                                        <i class="fa-solid fa-circle-check text-gold-500 text-sm style-check-icon"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1 pointer-events-none">단정한 시스루 댄디컷, 셔츠/니트 기반의 호감 1순위 무드</p>
+                                </button>
+                                <button type="button" role="radio" aria-checked="false" data-value="캐주얼 &amp; 남친룩" onclick="selectStyleOption(this, '캐주얼 &amp; 남친룩')" class="style-btn p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all cursor-pointer select-none">
+                                    <div class="flex items-center justify-between pointer-events-none">
+                                        <span class="font-bold text-navy-900 text-sm">🧥 캐주얼 &amp; 남친룩</span>
+                                        <i class="fa-solid fa-circle-check text-gold-500 text-sm hidden style-check-icon"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1 pointer-events-none">자연스러운 애즈펌/가르마펌, 가디건과 데님의 부드러운 인상</p>
+                                </button>
+                                <button type="button" role="radio" aria-checked="false" data-value="댄디 비즈니스" onclick="selectStyleOption(this, '댄디 비즈니스')" class="style-btn p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all cursor-pointer select-none">
+                                    <div class="flex items-center justify-between pointer-events-none">
+                                        <span class="font-bold text-navy-900 text-sm">💼 댄디 비즈니스</span>
+                                        <i class="fa-solid fa-circle-check text-gold-500 text-sm hidden style-check-icon"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1 pointer-events-none">세련된 포마드/아이비리그, 블레이저와 슬랙스의 지적인 무드</p>
+                                </button>
+                                <button type="button" role="radio" aria-checked="false" data-value="스트릿 &amp; 트렌디" onclick="selectStyleOption(this, '스트릿 &amp; 트렌디')" class="style-btn p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all cursor-pointer select-none">
+                                    <div class="flex items-center justify-between pointer-events-none">
+                                        <span class="font-bold text-navy-900 text-sm">🔥 스트릿 &amp; 트렌디</span>
+                                        <i class="fa-solid fa-circle-check text-gold-500 text-sm hidden style-check-icon"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1 pointer-events-none">트렌디한 리프컷/쉐도우펌, 레이어드와 와이드핏의 감각적 코디</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. 현재 가장 고민인 부분 (선택 입력) -->
+                        <div>
+                            <label for="user-concern" class="block text-sm font-bold text-slate-700 mb-1.5">3. 현재 가장 고민인 점 <span class="text-slate-400 font-normal">(선택사항)</span></label>
+                            <input type="text" id="user-concern" placeholder="예: 모공/피부결 트러블, 안경 착용, 뜬 옆머리, 어깨가 좁아 보임, 옷 코디법 등" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none text-sm transition-all">
+                        </div>
+                    </div>
+
+                    <!-- 실행 버튼 -->
+                    <button type="button" id="analyze-btn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-navy-900 via-slate-800 to-navy-900 hover:from-navy-950 hover:to-slate-900 text-gold-400 font-extrabold text-base sm:text-lg shadow-xl flex items-center justify-center gap-3 transition-all transform active:scale-[0.99] glow-btn cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>AI 외모 변환 &amp; 맞춤 솔루션 분석 시작</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 로딩 인디케이터 -->
+        <section id="loading-section" class="hidden bg-white rounded-3xl shadow-xl border border-slate-200 p-10 text-center space-y-5">
+            <div class="relative w-20 h-20 mx-auto">
+                <div class="absolute inset-0 rounded-full border-4 border-slate-100"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-t-gold-500 border-r-navy-900 animate-spin"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-navy-900 text-xl">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+            </div>
+            <div>
+                <h3 id="loading-title" class="text-xl font-bold text-navy-900">AI 스타일리스트가 이미지를 분석하고 있습니다...</h3>
+                <p id="loading-desc" class="text-sm text-slate-500 mt-1.5">얼굴형, 피부결·모공 상태, 헤어 볼륨, 체형 비율을 스캔하여 최적의 애프터 비주얼을 생성 중입니다.</p>
+            </div>
+            <div class="max-w-md mx-auto bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div id="loading-bar" class="h-full bg-gradient-to-r from-navy-900 to-gold-500 w-1/3 transition-all duration-700 rounded-full"></div>
+            </div>
+        </section>
+
+        <!-- 결과 영역 (비포 & 애프터 + 체계적 솔루션) -->
+        <div id="results-wrapper" class="hidden space-y-8">
+
+            <!-- 폴백 안내 배너 (오프라인/제한 모드 시 표시) -->
+            <div id="fallback-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs sm:text-sm text-amber-900">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-circle-info text-amber-600 text-base"></i>
+                    <span>현재 <strong>스마트 스튜디오 보정 &amp; 전문 스타일링 엔진</strong>으로 비포-애프터 및 맞춤 솔루션이 생성되었습니다.</span>
+                </div>
+            </div>
+
+            <!-- STEP 2: 비포 & 애프터 인터랙티브 비교 뷰어 -->
+            <section class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">STEP 02 · VISUAL SIMULATION</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-navy-900">비포 &amp; 애프터 변화 비교</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="applied-style-badge" class="px-3 py-1.5 rounded-full bg-navy-900 text-gold-400 text-xs font-bold">
+                            댄디 &amp; 깔끔함 적용
+                        </span>
+                        <button type="button" id="download-after-btn" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-download"></i> 애프터 저장
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 비교 슬라이더 영역 -->
+                <div class="max-w-xl mx-auto">
+                    <div id="comparison-box" class="comparison-container rounded-2xl shadow-2xl border border-slate-200 aspect-[3/4] sm:aspect-[4/5] bg-slate-900">
+                        <!-- 애프터 이미지 (바닥 레이어 - 오른쪽 전체) -->
+                        <img id="after-img" src="" alt="변환된 애프터 모습" class="comparison-image">
+                        <span class="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full bg-gold-500 text-navy-950 font-extrabold text-xs shadow-md">
+                            AFTER (목표 모습)
+                        </span>
+
+                        <!-- 비포 이미지 (클리핑 오버레이 - 왼쪽) -->
+                        <div id="before-overlay" class="before-overlay">
+                            <img id="before-img" src="" alt="원본 비포 모습" class="comparison-image">
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-navy-900/85 text-white font-bold text-xs backdrop-blur-xs">
+                                BEFORE (현재)
+                            </span>
+                        </div>
+
+                        <!-- 드래그 핸들 -->
+                        <div id="slider-handle" class="slider-handle">
+                            <div class="slider-button">
+                                <i class="fa-solid fa-left-right text-sm"></i>
+                            </div>
+                        </div>
+
+                        <!-- 변신 포인트 하이라이트 오버레이 (토글 가능) -->
+                        <div id="makeover-callouts" class="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300">
+                            <div class="absolute top-[16%] right-[8%] bg-navy-950/85 border border-gold-400/70 text-white px-2.5 py-1 rounded-full text-[11px] font-bold shadow-lg backdrop-blur-xs flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                                <span>맞춤 헤어 볼륨 &amp; 다운펌</span>
+                            </div>
+                            <div class="absolute top-[38%] right-[6%] bg-navy-950/85 border border-emerald-400/70 text-emerald-200 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-lg backdrop-blur-xs flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>모공·홍조 정돈 Glass-Skin</span>
+                            </div>
+                            <div class="absolute bottom-[16%] right-[8%] bg-navy-950/85 border border-amber-300/70 text-amber-200 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-lg backdrop-blur-xs flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+                                <span id="callout-outfit-label">스타일 맞춤 착장 &amp; 핏</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-center text-xs text-slate-400 mt-3">
+                        <i class="fa-solid fa-hand-pointer mr-1"></i> 슬라이더를 드래그하거나 터치하여 비포/애프터 차이를 확인하세요.
+                    </p>
+
+                    <!-- 변환 포인트 하이라이트 태그 & 토글 -->
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 mt-3">
+                        <button type="button" id="toggle-callouts-btn" onclick="toggleMakeoverCallouts()" class="px-2.5 py-1 rounded-full bg-navy-900 text-gold-400 border border-gold-500/40 text-[11px] font-bold shadow-xs hover:bg-navy-800 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-eye mr-1"></i>변신 포인트 핀 ON
+                        </button>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+                            <i class="fa-solid fa-sparkles text-emerald-600 mr-1"></i>매끈한 피부결 &amp; 홍조·모공 정돈
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-semibold">
+                            <i class="fa-solid fa-scissors text-navy-900 mr-1"></i>맞춤 헤어 &amp; 눈썹 라인
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-gold-500/40 text-navy-900 text-[11px] font-semibold">
+                            <i class="fa-solid fa-shirt text-gold-600 mr-1"></i>호감형 핏 &amp; 코디 완성
+                        </span>
+                    </div>
+
+                    <!-- 원클릭 비교 프리셋 버튼 -->
+                    <div class="grid grid-cols-3 gap-2 mt-3">
+                        <button type="button" onclick="setSliderPreset(100)" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+                            BEFORE 전체보기
+                        </button>
+                        <button type="button" onclick="setSliderPreset(50)" class="py-2 px-3 rounded-xl bg-navy-900/10 hover:bg-navy-900/20 text-navy-900 text-xs font-bold transition-colors cursor-pointer">
+                            50 : 50 반반 비교
+                        </button>
+                        <button type="button" onclick="setSliderPreset(0)" class="py-2 px-3 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-navy-900 border border-gold-500/40 text-xs font-bold transition-colors cursor-pointer">
+                            AFTER 변신 모습 전체보기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 총평 배너 -->
+                <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-navy-900 to-slate-800 text-white flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400/40 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-quote-left"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-gold-400 mb-1">수석 이미지 디렉터 총평</h3>
+                        <p id="summary-comment" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: 애프터가 되기 위한 4대 영역 체계적 실전 솔루션 -->
+            <section class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-8">
+                <div class="pb-5 mb-6 border-b border-slate-100">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-600">STEP 03 · ACTIONABLE BLUEPRINT</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-navy-900">애프터 모습으로 변신하기 위한 체계적 실행 가이드</h2>
+                    <p class="text-sm text-slate-500 mt-1">추상적인 조언이 아닌, 오늘 당장 미용실·올리브영·옷장에서 실행할 수 있는 구체적 방법입니다.</p>
+                </div>
+
+                <!-- 4대 카테고리 그리드 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- 1. 헤어 & 눈썹 그루밍 -->
+                    <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-scissors"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-lg">1. 헤어 &amp; 눈썹 디자인</h3>
+                                    <p class="text-xs text-slate-500">남자 외모 변화의 70%를 결정하는 핵심 요소</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <span class="text-xs font-bold text-gold-600 block mb-1">추천 스타일</span>
+                                <p id="hair-style-name" class="font-bold text-navy-900 text-base"></p>
+                                <p id="hair-reason" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed"></p>
+                            </div>
+
+                            <!-- 미용실 그대로 읽기 카드 -->
+                            <div class="bg-amber-50/80 border border-gold-500/40 p-3.5 rounded-xl">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-extrabold text-navy-900 flex items-center gap-1">
+                                        <i class="fa-solid fa-comment-dots text-gold-600"></i> 미용실 디자이너 요청 멘트
+                                    </span>
+                                    <button type="button" onclick="copySalonScript()" class="text-xs font-bold text-navy-900 bg-white hover:bg-gold-400 px-2.5 py-1 rounded-lg border border-slate-200 transition-colors cursor-pointer">
+                                        <i class="fa-regular fa-copy mr-1"></i>복사하기
+                                    </button>
+                                </div>
+                                <p id="salon-script" class="text-xs sm:text-sm font-medium text-slate-800 bg-white/80 p-2.5 rounded-lg border border-amber-200/60 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200/80">
+                            <span class="text-xs font-bold text-slate-700 block mb-1">눈썹 &amp; 잔털 정리 팁</span>
+                            <p id="eyebrow-tip" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- 2. 피부결 개선 & 데일리 그루밍 루틴 -->
+                    <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50 space-y-4">
+                        <div class="flex items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-droplet"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-lg">2. 피부결 개선 &amp; 그루밍 루틴</h3>
+                                    <p class="text-xs text-slate-500">모공·각질·홍조를 지우고 매끈한 결을 만드는 단계</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold shrink-0">피부결 집중</span>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <span class="text-xs font-bold text-blue-600 block mb-1">☀️ 아침 루틴 (유분·모공 정돈 + 톤 보정)</span>
+                                <p id="skincare-morning" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <span class="text-xs font-bold text-indigo-600 block mb-1">🌙 저녁 루틴 (각질 제거 + 장벽·피부결 회복)</span>
+                                <p id="skincare-night" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+                            <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200/80">
+                                <span class="text-xs font-bold text-emerald-800 block mb-1">✨ 주간 홈케어 &amp; 피부과 입문 팁 (모공·흉터·결 개선)</span>
+                                <p id="skin-texture-pro" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <span class="text-xs font-bold text-gold-600 block mb-1">🎯 티 안 나는 자연스러운 톤업 &amp; 입술 관리</span>
+                                <p id="grooming-extra" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. 패션 & 체형 보완 코디 -->
+                    <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50 space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-shirt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900 text-lg">3. 실패 없는 캡슐 옷장 &amp; 핏 가이드</h3>
+                                <p class="text-xs text-slate-500">체형 단점은 가리고 비율을 살리는 공식</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                            <span class="text-xs font-bold text-gold-600 block mb-1">핵심 핏(Fit) &amp; 컬러 조합</span>
+                            <p id="fashion-fit-rule" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                            <span class="text-xs font-bold text-navy-900 block mb-2">가장 먼저 구매할 필수 기본 아이템 4가지</span>
+                            <ul id="fashion-items-list" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+                        </div>
+                    </div>
+
+                    <!-- 4. 표정, 자세 & 비언어적 매력 -->
+                    <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50 space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-person-walking"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900 text-lg">4. 아우라를 바꾸는 자세 &amp; 표정 훈련</h3>
+                                <p class="text-xs text-slate-500">호감도를 급상승시키는 비언어적 태도</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <span class="text-xs font-bold text-emerald-600 block mb-1">🧍 거북목 &amp; 라운드숄더 교정</span>
+                                <p id="posture-tip" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <span class="text-xs font-bold text-amber-600 block mb-1">😊 어색하지 않은 자연스러운 미소 &amp; 시선</span>
+                                <p id="expression-tip" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <span class="text-xs font-bold text-purple-600 block mb-1">👃 후각 &amp; 디테일 매너</span>
+                                <p id="detail-tip" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- STEP 4: 4주 완성 실천 로드맵 체크리스트 -->
+            <section class="bg-navy-900 text-white rounded-3xl shadow-xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">STEP 04 · 4-WEEK ACTION PLAN</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">모태솔로 탈출 4주 변신 실천 로드맵</h2>
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-300 bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-700 flex items-center gap-3">
+                        <span>달성률: <strong id="roadmap-progress" class="text-gold-400">0%</strong></span>
+                        <div class="w-20 h-2 bg-slate-700 rounded-full overflow-hidden">
+                            <div id="roadmap-progress-bar" class="h-full bg-gold-400 w-0 transition-all duration-300"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="roadmap-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- JS로 주차별 체크리스트 렌더링 -->
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 토스트 메시지 박스 (alert 대신 사용) -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="bg-navy-900 text-white border border-gold-500/50 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-gold-400"></i>
+            <span id="toast-message">알림 메시지</span>
+        </div>
+    </div>
+
+    <script>
+        // 환경 API 키 (런타임 주입 지원)
+        const apiKey = "";
+
+        // 상태 변수
+        let uploadedImageBase64 = null;
+        let uploadedMimeType = 'image/jpeg';
+        let selectedPhotoType = '얼굴 위주';
+        let selectedStyle = '댄디 & 깔끔함';
+        let generatedAfterDataUrl = null;
+        let isSampleModelActive = false;
+
+        // DOM 요소 참조
+        const dropZone = document.getElementById('drop-zone');
+        const photoInput = document.getElementById('photo-input');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        const previewContainer = document.getElementById('preview-container');
+        const imagePreview = document.getElementById('image-preview');
+        const changePhotoBtn = document.getElementById('change-photo-btn');
+        const useSampleBtn = document.getElementById('use-sample-btn');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const loadingSection = document.getElementById('loading-section');
+        const loadingBar = document.getElementById('loading-bar');
+        const loadingTitle = document.getElementById('loading-title');
+        const resultsWrapper = document.getElementById('results-wrapper');
+        const fallbackBanner = document.getElementById('fallback-banner');
+
+        // 토스트 알림 함수
+        let toastTimer = null;
+        function showToast(message, type = 'info') {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            if (!toastBox || !toastMsg || !toastIcon) return;
+
+            toastMsg.textContent = message;
+            if (type === 'error') {
+                toastIcon.className = 'fa-solid fa-circle-exclamation text-rose-400';
+            } else if (type === 'success') {
+                toastIcon.className = 'fa-solid fa-circle-check text-gold-400';
+            } else {
+                toastIcon.className = 'fa-solid fa-circle-info text-sky-400';
+            }
+
+            toastBox.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastBox.classList.add('hidden');
+            }, 3400);
+        }
+
+        // 1. 사진 유형 선택 핸들러
+        function selectPhotoType(clickedBtn, value) {
+            if (!clickedBtn) return;
+            selectedPhotoType = value;
+            const buttons = document.querySelectorAll('#photo-type-group .photo-type-btn');
+            buttons.forEach(btn => {
+                const isSelected = btn === clickedBtn;
+                btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                if (isSelected) {
+                    btn.classList.add('active', 'border-navy-900', 'bg-navy-900', 'text-white');
+                    btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-600', 'hover:border-slate-300');
+                } else {
+                    btn.classList.remove('active', 'border-navy-900', 'bg-navy-900', 'text-white');
+                    btn.classList.add('border-slate-200', 'bg-white', 'text-slate-600', 'hover:border-slate-300');
+                }
+            });
+        }
+        window.selectPhotoType = selectPhotoType;
+
+        // 2. 호감형 이미지 스타일 선택 핸들러
+        function selectStyleOption(clickedBtn, value) {
+            if (!clickedBtn) return;
+            selectedStyle = value;
+            const buttons = document.querySelectorAll('#style-group .style-btn');
+            buttons.forEach(btn => {
+                const isSelected = btn === clickedBtn;
+                btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                const checkIcon = btn.querySelector('.style-check-icon');
+                if (isSelected) {
+                    btn.classList.add('active', 'border-navy-900', 'bg-slate-900/5');
+                    btn.classList.remove('border-slate-200', 'bg-white', 'hover:border-slate-300');
+                    if (checkIcon) checkIcon.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('active', 'border-navy-900', 'bg-slate-900/5');
+                    btn.classList.add('border-slate-200', 'bg-white', 'hover:border-slate-300');
+                    if (checkIcon) checkIcon.classList.add('hidden');
+                }
+            });
+        }
+        window.selectStyleOption = selectStyleOption;
+
+        // 초기화 시 기본 선택 동기화
+        document.addEventListener('DOMContentLoaded', () => {
+            const defaultPhotoBtn = document.querySelector('#photo-type-group .photo-type-btn');
+            const defaultStyleBtn = document.querySelector('#style-group .style-btn');
+            if (defaultPhotoBtn) selectPhotoType(defaultPhotoBtn, defaultPhotoBtn.dataset.value || '얼굴 위주');
+            if (defaultStyleBtn) selectStyleOption(defaultStyleBtn, defaultStyleBtn.dataset.value || '댄디 & 깔끔함');
+        });
+
+        // 사진 업로드 & 이미지 리사이즈 최적화 (최대 800px, JPEG 0.85)
+        dropZone.addEventListener('click', () => photoInput.click());
+        changePhotoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            photoInput.click();
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-gold-500', 'bg-amber-50/40');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-gold-500', 'bg-amber-50/40');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-gold-500', 'bg-amber-50/40');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleImageFile(e.dataTransfer.files[0]);
+            }
+        });
+        photoInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handleImageFile(e.target.files[0]);
+            }
+        });
+
+        function handleImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('이미지 파일(JPG, PNG, WEBP)만 업로드할 수 있습니다.', 'error');
+                return;
+            }
+            isSampleModelActive = false;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 800;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const resizedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    uploadedMimeType = 'image/jpeg';
+                    uploadedImageBase64 = resizedDataUrl.split(',')[1];
+
+                    imagePreview.src = resizedDataUrl;
+                    uploadPlaceholder.classList.add('hidden');
+                    previewContainer.classList.remove('hidden');
+                    showToast('사진이 성공적으로 업로드되었습니다!', 'success');
+                };
+                img.onerror = () => {
+                    showToast('이미지를 불러오는 중 오류가 발생했습니다. 다른 사진을 선택해 주세요.', 'error');
+                };
+                img.src = event.target.result;
+            };
+            reader.onerror = () => {
+                showToast('파일을 읽는 데 실패했습니다.', 'error');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 샘플 남성 모델 프로시저럴 포트레이트 생성 (CORS 오염 제로, 고해상도 비포 일러스트)
+        useSampleBtn.addEventListener('click', () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 600;
+            canvas.height = 750;
+            const ctx = canvas.getContext('2d');
+
+            // 어두운 실내 형광등 배경
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, 750);
+            bgGrad.addColorStop(0, '#334155');
+            bgGrad.addColorStop(1, '#1E293B');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 600, 750);
+
+            // 상반신 의상 (늘어난 무채색 홈웨어 회색 티셔츠)
+            ctx.fillStyle = '#475569';
+            ctx.beginPath();
+            ctx.ellipse(300, 745, 225, 195, 0, Math.PI, 0);
+            ctx.fill();
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.arc(300, 548, 52, 0.08 * Math.PI, 0.92 * Math.PI);
+            ctx.stroke();
+
+            // 목
+            ctx.fillStyle = '#C99E82';
+            ctx.fillRect(255, 450, 90, 120);
+
+            // 얼굴 윤곽 (조금 칙칙하고 붉은기가 있는 피부톤)
+            ctx.fillStyle = '#D6A78A';
+            ctx.beginPath();
+            ctx.ellipse(300, 325, 118, 152, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 양볼 홍조 및 모공/잡티 표현
+            ctx.fillStyle = 'rgba(190, 82, 82, 0.22)';
+            ctx.beginPath();
+            ctx.ellipse(238, 345, 28, 22, 0, 0, Math.PI * 2);
+            ctx.ellipse(362, 345, 28, 22, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            const blemishes = [
+                [232, 338, 2.5], [244, 352, 2], [228, 355, 1.8],
+                [358, 340, 2.5], [368, 350, 2], [352, 358, 1.8],
+                [295, 248, 2], [312, 255, 1.8], [288, 412, 2.2]
+            ];
+            ctx.fillStyle = 'rgba(153, 65, 65, 0.42)';
+            blemishes.forEach(([bx, by, br]) => {
+                ctx.beginPath();
+                ctx.arc(bx, by, br, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 정리 안 된 덥수룩한 눈썹
+            ctx.fillStyle = '#1E293B';
+            ctx.fillRect(218, 272, 62, 13);
+            ctx.fillRect(320, 272, 62, 13);
+
+            // 눈 & 다크서클
+            ctx.fillStyle = 'rgba(100, 75, 75, 0.25)';
+            ctx.beginPath();
+            ctx.ellipse(248, 314, 24, 9, 0, 0, Math.PI * 2);
+            ctx.ellipse(352, 314, 24, 9, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#0F172A';
+            ctx.beginPath();
+            ctx.arc(248, 304, 8, 0, Math.PI * 2);
+            ctx.arc(352, 304, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 두꺼운 검정 뿔테 안경 (비포 특징)
+            ctx.strokeStyle = '#090D16';
+            ctx.lineWidth = 7;
+            ctx.strokeRect(206, 282, 82, 46);
+            ctx.strokeRect(312, 282, 82, 46);
+            ctx.beginPath();
+            ctx.moveTo(288, 302);
+            ctx.lineTo(312, 302);
+            ctx.stroke();
+
+            // 코 & 무표정한 입매
+            ctx.strokeStyle = '#A87B60';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.moveTo(300, 305);
+            ctx.lineTo(293, 362);
+            ctx.lineTo(309, 365);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#8C5A4A';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(272, 408);
+            ctx.lineTo(328, 408);
+            ctx.stroke();
+
+            // 덥수룩하게 뜬 옆머리 & 앞머리
+            ctx.fillStyle = '#111827';
+            ctx.beginPath();
+            ctx.ellipse(300, 200, 145, 78, 0, Math.PI, 0);
+            ctx.fill();
+            // 뜬 옆머리
+            ctx.beginPath();
+            ctx.ellipse(172, 245, 24, 52, -0.25, 0, Math.PI * 2);
+            ctx.ellipse(428, 245, 24, 52, 0.25, 0, Math.PI * 2);
+            ctx.fill();
+            // 눈을 찌르는 무거운 앞머리
+            ctx.beginPath();
+            ctx.moveTo(185, 210);
+            ctx.lineTo(215, 270);
+            ctx.lineTo(255, 255);
+            ctx.lineTo(295, 275);
+            ctx.lineTo(335, 255);
+            ctx.lineTo(375, 272);
+            ctx.lineTo(415, 210);
+            ctx.closePath();
+            ctx.fill();
+
+            // 워터마크
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.font = 'bold 16px "Noto Sans KR", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('SAMPLE MODEL · BEFORE', 300, 715);
+
+            const sampleDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+            isSampleModelActive = true;
+            uploadedMimeType = 'image/jpeg';
+            uploadedImageBase64 = sampleDataUrl.split(',')[1];
+            imagePreview.src = sampleDataUrl;
+            uploadPlaceholder.classList.add('hidden');
+            previewContainer.classList.remove('hidden');
+            showToast('샘플 남성 모델 사진이 적용되었습니다. 바로 분석 버튼을 눌러보세요!', 'success');
+        });
+
+        // 샘플 모델 전용 드라마틱 메이크오버 애프터 렌더링
+        function renderTransformedSampleModel(style) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 600;
+            canvas.height = 750;
+            const ctx = canvas.getContext('2d');
+
+            const stylePalette = {
+                '댄디 & 깔끔함': { bgTop: '#E2E8F0', bgBot: '#CBD5E1', outer: '#1E293B', inner: '#FFFFFF', hairMode: 'dandy' },
+                '캐주얼 & 남친룩': { bgTop: '#FEF3C7', bgBot: '#E7E5E4', outer: '#D6C7B2', inner: '#FFFFFF', hairMode: 'parted' },
+                '댄디 비즈니스': { bgTop: '#DBEAFE', bgBot: '#CBD5E1', outer: '#0F172A', inner: '#F0F9FF', hairMode: 'pomade' },
+                '스트릿 & 트렌디': { bgTop: '#E4E4E7', bgBot: '#A1A1AA', outer: '#18181B', inner: '#FAFAFA', hairMode: 'leaf' }
+            };
+            const pal = stylePalette[style] || stylePalette['댄디 & 깔끔함'];
+
+            // 에디토리얼 스튜디오 배경
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, 750);
+            bgGrad.addColorStop(0, pal.bgTop);
+            bgGrad.addColorStop(1, pal.bgBot);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 600, 750);
+
+            // 스튜디오 후광 라이트
+            const halo = ctx.createRadialGradient(300, 320, 40, 300, 320, 320);
+            halo.addColorStop(0, 'rgba(255,255,255,0.85)');
+            halo.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = halo;
+            ctx.fillRect(0, 0, 600, 750);
+
+            // 어깨가 반듯한 테일러드 아우터
+            ctx.fillStyle = pal.outer;
+            ctx.beginPath();
+            ctx.ellipse(300, 745, 240, 200, 0, Math.PI, 0);
+            ctx.fill();
+
+            // 이너 셔츠 / 니트 V존
+            ctx.fillStyle = pal.inner;
+            ctx.beginPath();
+            ctx.moveTo(240, 540);
+            ctx.lineTo(360, 540);
+            ctx.lineTo(300, 675);
+            ctx.closePath();
+            ctx.fill();
+
+            // 라펠 디테일
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(235, 540);
+            ctx.lineTo(280, 645);
+            ctx.lineTo(300, 675);
+            ctx.moveTo(365, 540);
+            ctx.lineTo(320, 645);
+            ctx.lineTo(300, 675);
+            ctx.stroke();
+
+            // 목
+            ctx.fillStyle = '#E8C2A8';
+            ctx.fillRect(258, 445, 84, 110);
+
+            // 매끈한 Glass-Skin 톤업 & 슬림 턱선 얼굴
+            const faceGrad = ctx.createRadialGradient(285, 305, 25, 300, 330, 145);
+            faceGrad.addColorStop(0, '#F7D9C4');
+            faceGrad.addColorStop(1, '#E6BA9F');
+            ctx.fillStyle = faceGrad;
+            ctx.beginPath();
+            ctx.ellipse(300, 322, 110, 148, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // T존 은은한 수분광 하이라이트
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.beginPath();
+            ctx.ellipse(300, 260, 35, 16, 0, 0, Math.PI * 2);
+            ctx.ellipse(300, 335, 8, 28, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 깔끔하게 다듬어진 눈썹
+            ctx.strokeStyle = '#1E293B';
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(224, 274);
+            ctx.quadraticCurveTo(250, 267, 276, 273);
+            ctx.moveTo(324, 273);
+            ctx.quadraticCurveTo(350, 267, 376, 274);
+            ctx.stroke();
+
+            // 또렷하고 생기 있는 눈매 (안경 제거)
+            ctx.fillStyle = '#0F172A';
+            ctx.beginPath();
+            ctx.arc(250, 302, 8.5, 0, Math.PI * 2);
+            ctx.arc(350, 302, 8.5, 0, Math.PI * 2);
+            ctx.fill();
+            // 눈동자 캐치라이트
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(247, 299, 2.8, 0, Math.PI * 2);
+            ctx.arc(347, 299, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 오똑한 코 & 자연스러운 미소
+            ctx.strokeStyle = '#C49378';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(300, 304);
+            ctx.lineTo(295, 358);
+            ctx.lineTo(308, 361);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#B86B5E';
+            ctx.lineWidth = 4.5;
+            ctx.beginPath();
+            ctx.moveTo(270, 404);
+            ctx.quadraticCurveTo(300, 420, 330, 404);
+            ctx.stroke();
+
+            // 다운펌 완료된 깔끔한 옆머리와 스타일별 헤어
+            ctx.fillStyle = '#18181B';
+            ctx.beginPath();
+            ctx.ellipse(300, 195, 122, 68, 0, Math.PI, 0);
+            ctx.fill();
+
+            if (pal.hairMode === 'pomade') {
+                // 이마가 시원하게 드러나는 포마드/아이비리그 컷
+                ctx.beginPath();
+                ctx.moveTo(182, 215);
+                ctx.quadraticCurveTo(245, 175, 310, 208);
+                ctx.quadraticCurveTo(365, 180, 418, 215);
+                ctx.lineTo(412, 255);
+                ctx.lineTo(188, 255);
+                ctx.closePath();
+                ctx.fill();
+            } else if (pal.hairMode === 'parted') {
+                // 6:4 가르마 애즈펌
+                ctx.beginPath();
+                ctx.moveTo(182, 210);
+                ctx.quadraticCurveTo(235, 252, 282, 248);
+                ctx.lineTo(292, 200);
+                ctx.lineTo(306, 248);
+                ctx.quadraticCurveTo(365, 252, 418, 210);
+                ctx.closePath();
+                ctx.fill();
+            } else {
+                // 시스루 댄디 / 리프컷 볼륨 앞머리
+                ctx.beginPath();
+                ctx.moveTo(182, 210);
+                ctx.quadraticCurveTo(225, 255, 265, 252);
+                ctx.lineTo(282, 226);
+                ctx.lineTo(300, 254);
+                ctx.lineTo(322, 228);
+                ctx.quadraticCurveTo(370, 255, 418, 210);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // 하단 스타일 배지
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+            ctx.fillRect(0, 706, 600, 44);
+            ctx.fillStyle = '#E5C158';
+            ctx.font = 'bold 16px "Noto Sans KR", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`AFTER MAKEOVER · 피부결 & ${style}`, 300, 734);
+
+            return canvas.toDataURL('image/jpeg', 0.92);
+        }
+
+        // [폴백] 멀티레이어 드라마틱 메이크오버 합성 엔진 (CORS 안전한 DataURL 전용)
+        function applyDramaticMakeoverFallback(srcDataUrl, style, photoType) {
+            if (isSampleModelActive) {
+                return Promise.resolve(renderTransformedSampleModel(style));
+            }
+
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const w = img.width || 600;
+                        const h = img.height || 750;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+
+                        // 0. 배경 보케 블러 레이어
+                        const bgBlurCanvas = document.createElement('canvas');
+                        bgBlurCanvas.width = w;
+                        bgBlurCanvas.height = h;
+                        const bgCtx = bgBlurCanvas.getContext('2d');
+                        bgCtx.filter = `blur(${Math.max(8, Math.round(w * 0.018))}px) brightness(0.95) contrast(1.08)`;
+                        bgCtx.drawImage(img, -w * 0.02, -h * 0.02, w * 1.04, h * 1.04);
+
+                        // 1. 전경 인물 레이어 (턱선·실루엣 슬리밍 리프팅 + 스타일별 톤 정규화)
+                        const fgCanvas = document.createElement('canvas');
+                        fgCanvas.width = w;
+                        fgCanvas.height = h;
+                        const fgCtx = fgCanvas.getContext('2d');
+
+                        const filterMap = {
+                            '댄디 & 깔끔함': 'brightness(1.07) contrast(1.13) saturate(1.08)',
+                            '캐주얼 & 남친룩': 'brightness(1.09) contrast(1.10) saturate(1.15) sepia(0.04)',
+                            '댄디 비즈니스': 'brightness(1.05) contrast(1.18) saturate(1.02)',
+                            '스트릿 & 트렌디': 'brightness(1.06) contrast(1.20) saturate(1.12)'
+                        };
+                        fgCtx.filter = filterMap[style] || 'brightness(1.07) contrast(1.13) saturate(1.08)';
+                        const squeezeX = 0.965;
+                        const offsetX = (w * (1 - squeezeX)) / 2;
+                        fgCtx.drawImage(img, offsetX, 0, w * squeezeX, h);
+                        fgCtx.filter = 'none';
+
+                        // 2. Stage 1: 주파수 분리 엣지 보존 Glass-Skin 피부결·모공·홍조 개선
+                        const baseData = fgCtx.getImageData(0, 0, w, h);
+                        const blurCanvas = document.createElement('canvas');
+                        blurCanvas.width = w;
+                        blurCanvas.height = h;
+                        const bCtx = blurCanvas.getContext('2d');
+                        const blurRadius = Math.max(5, Math.round(Math.min(w, h) * 0.014));
+                        bCtx.filter = `blur(${blurRadius}px) brightness(1.05)`;
+                        bCtx.drawImage(fgCanvas, 0, 0, w, h);
+                        const blurData = bCtx.getImageData(0, 0, w, h);
+
+                        const src = baseData.data;
+                        const blr = blurData.data;
+                        for (let i = 0; i < src.length; i += 4) {
+                            const r = src[i];
+                            const g = src[i + 1];
+                            const b = src[i + 2];
+
+                            const isSkin = r > 70 && g > 38 && b > 22 && r > g && r > b && Math.abs(r - g) > 9;
+                            if (isSkin) {
+                                const diff = (Math.abs(r - blr[i]) + Math.abs(g - blr[i + 1]) + Math.abs(b - blr[i + 2])) / 3;
+                                const edgePreserve = Math.max(0, 1 - diff / 30);
+                                const blend = 0.72 * edgePreserve;
+
+                                const balancedR = blr[i] * 0.975 + 4.5;
+                                const balancedG = blr[i + 1] * 1.015 + 4.0;
+                                const balancedB = blr[i + 2] * 1.025 + 3.5;
+
+                                src[i] = Math.min(255, r * (1 - blend) + balancedR * blend);
+                                src[i + 1] = Math.min(255, g * (1 - blend) + balancedG * blend);
+                                src[i + 2] = Math.min(255, b * (1 - blend) + balancedB * blend);
+                            }
+                        }
+                        fgCtx.putImageData(baseData, 0, 0);
+
+                        // 눈썹·헤어 질감 마이크로 컨트라스트 강화
+                        fgCtx.save();
+                        fgCtx.globalAlpha = 0.18;
+                        fgCtx.globalCompositeOperation = 'overlay';
+                        fgCtx.filter = 'contrast(1.45)';
+                        fgCtx.drawImage(fgCanvas, 0, 0, w, h);
+                        fgCtx.restore();
+
+                        // 배경 보케와 정돈된 인물 레이어 합성
+                        ctx.drawImage(bgBlurCanvas, 0, 0, w, h);
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.ellipse(w * 0.5, h * 0.48, w * 0.44, h * 0.48, 0, 0, Math.PI * 2);
+                        ctx.clip();
+                        ctx.drawImage(fgCanvas, 0, 0, w, h);
+                        ctx.restore();
+
+                        const maskGrad = ctx.createRadialGradient(w * 0.5, h * 0.45, w * 0.25, w * 0.5, h * 0.48, w * 0.56);
+                        maskGrad.addColorStop(0, 'rgba(255,255,255,0)');
+                        maskGrad.addColorStop(1, 'rgba(15,23,42,0.34)');
+                        ctx.fillStyle = maskGrad;
+                        ctx.fillRect(0, 0, w, h);
+
+                        // 3. Stage 2: 스튜디오 헤어 볼륨 림라이트 & 얼굴 키라이트 스컬프팅
+                        const hairRim = ctx.createRadialGradient(w * 0.5, h * 0.14, w * 0.03, w * 0.5, h * 0.16, w * 0.30);
+                        hairRim.addColorStop(0, 'rgba(255, 244, 214, 0.22)');
+                        hairRim.addColorStop(1, 'rgba(255, 244, 214, 0)');
+                        ctx.fillStyle = hairRim;
+                        ctx.fillRect(0, 0, w, h * 0.45);
+
+                        const faceKey = ctx.createRadialGradient(w * 0.47, h * 0.37, w * 0.04, w * 0.5, h * 0.42, w * 0.36);
+                        faceKey.addColorStop(0, 'rgba(255, 250, 242, 0.16)');
+                        faceKey.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = faceKey;
+                        ctx.fillRect(0, 0, w, h);
+
+                        // 4. Stage 3: 스타일별 맞춤 착장(카라/라펠/니트 네크라인) 테일러링 오버레이
+                        if (photoType !== '전신') {
+                            const styleWardrobe = {
+                                '댄디 & 깔끔함': { outer: '#1E293B', inner: '#F8FAFC', accent: '#334155', mode: 'blazer' },
+                                '캐주얼 & 남친룩': { outer: '#D6C7B2', inner: '#FFFFFF', accent: '#B8A68E', mode: 'cardigan' },
+                                '댄디 비즈니스': { outer: '#0F172A', inner: '#E0F2FE', accent: '#1E3A8A', mode: 'suit' },
+                                '스트릿 & 트렌디': { outer: '#18181B', inner: '#F4F4F5', accent: '#D4AF37', mode: 'street' }
+                            };
+                            const wSpec = styleWardrobe[style] || styleWardrobe['댄디 & 깔끔함'];
+                            const neckY = h * 0.75;
+
+                            ctx.save();
+                            ctx.globalAlpha = 0.88;
+
+                            ctx.fillStyle = wSpec.outer;
+                            ctx.beginPath();
+                            ctx.moveTo(w * 0.06, h);
+                            ctx.quadraticCurveTo(w * 0.14, neckY + h * 0.02, w * 0.36, neckY);
+                            ctx.lineTo(w * 0.50, neckY + h * 0.15);
+                            ctx.lineTo(w * 0.64, neckY);
+                            ctx.quadraticCurveTo(w * 0.86, neckY + h * 0.02, w * 0.94, h);
+                            ctx.closePath();
+                            ctx.fill();
+
+                            ctx.fillStyle = wSpec.inner;
+                            ctx.beginPath();
+                            ctx.moveTo(w * 0.37, neckY + h * 0.005);
+                            ctx.lineTo(w * 0.63, neckY + h * 0.005);
+                            ctx.lineTo(w * 0.50, neckY + h * 0.17);
+                            ctx.closePath();
+                            ctx.fill();
+
+                            ctx.strokeStyle = wSpec.accent;
+                            ctx.lineWidth = Math.max(2, Math.round(w * 0.005));
+                            ctx.beginPath();
+                            ctx.moveTo(w * 0.36, neckY);
+                            ctx.lineTo(w * 0.46, neckY + h * 0.12);
+                            ctx.lineTo(w * 0.50, neckY + h * 0.16);
+                            ctx.moveTo(w * 0.64, neckY);
+                            ctx.lineTo(w * 0.54, neckY + h * 0.12);
+                            ctx.lineTo(w * 0.50, neckY + h * 0.16);
+                            ctx.stroke();
+
+                            if (wSpec.mode === 'street') {
+                                ctx.strokeStyle = '#E2E8F0';
+                                ctx.lineWidth = Math.max(1.5, Math.round(w * 0.0035));
+                                ctx.beginPath();
+                                ctx.arc(w * 0.50, neckY + h * 0.02, w * 0.095, 0.12 * Math.PI, 0.88 * Math.PI);
+                                ctx.stroke();
+                            }
+                            ctx.restore();
+                        }
+
+                        // 5. 하단 스타일 디렉팅 워터마크 배지
+                        const badgeHeight = Math.max(32, Math.round(h * 0.05));
+                        ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+                        ctx.fillRect(0, h - badgeHeight, w, badgeHeight);
+                        ctx.fillStyle = '#E5C158';
+                        ctx.font = `bold ${Math.max(11, Math.round(badgeHeight * 0.42))}px "Noto Sans KR", sans-serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(`SMART MAKEOVER · 피부결 & ${style}`, w / 2, h - badgeHeight / 2);
+
+                        resolve(canvas.toDataURL('image/jpeg', 0.92));
+                    } catch (canvasErr) {
+                        console.warn('[GENTLEMAN AI] Canvas 합성 중 예외 복구:', canvasErr);
+                        resolve(srcDataUrl);
+                    }
+                };
+                img.onerror = () => resolve(srcDataUrl);
+                img.src = srcDataUrl;
+            });
+        }
+
+        // JSON 응답 정제 및 파싱 헬퍼
+        function cleanAndParseJSON(rawText) {
+            if (!rawText || typeof rawText !== 'string') {
+                throw new Error('빈 응답 텍스트');
+            }
+            const stripped = rawText
+                .replace(/^```json\s*/i, '')
+                .replace(/^```\s*/i, '')
+                .replace(/\s*```$/i, '')
+                .trim();
+            const firstBrace = stripped.indexOf('{');
+            const lastBrace = stripped.lastIndexOf('}');
+            if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+                throw new Error('유효한 JSON 객체를 찾을 수 없습니다.');
+            }
+            return JSON.parse(stripped.slice(firstBrace, lastBrace + 1));
+        }
+
+        // 재시도 지원 Fetch 헬퍼
+        async function fetchWithRetry(url, options, retries = 1, delayMs = 700) {
+            if (!apiKey) {
+                throw new Error('API 키가 설정되지 않아 스튜디오 보정 모드로 전환합니다.');
+            }
+            let lastErr = null;
+            for (let attempt = 0; attempt <= retries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (err) {
+                    lastErr = err;
+                    if (attempt < retries) {
+                        await new Promise(res => setTimeout(res, delayMs * (attempt + 1)));
+                    }
+                }
+            }
+            throw lastErr;
+        }
+
+        // Gemini 2.5 Flash Image를 활용한 드라마틱 외모 & 피부결 변환 애프터 이미지 생성
+        async function generateAfterImage(base64Data, mimeType, photoType, style, concerns) {
+            const styleMakeoverSpecs = {
+                '댄디 & 깔끔함': {
+                    hair: 'Fresh Korean salon see-through dandy haircut with neat down-permed sides and soft textured comma bangs framing the forehead cleanly',
+                    outfitUpper: 'Replace original clothes completely with a crisp tailored navy or charcoal blazer layered over a clean white fine-knit crew-neck sweater',
+                    outfitFull: 'Replace entire outfit with a crisp tailored navy blazer over a clean white knit top, well-fitted charcoal tapered slacks, and minimalist white leather sneakers'
+                },
+                '캐주얼 & 남친룩': {
+                    hair: 'Trendy Korean boyfriend-look natural 6:4 soft parted shadow perm with airy volume and clean side down-perm',
+                    outfitUpper: 'Replace original clothes completely with a structured soft beige heavyweight cardigan layered over a crisp white Oxford shirt',
+                    outfitFull: 'Replace entire outfit with a soft beige knit cardigan over a crisp white Oxford shirt, clean straight-fit medium-wash denim jeans, and cream canvas sneakers'
+                },
+                '댄디 비즈니스': {
+                    hair: 'Refined Korean smart-casual side-parted ivy/pomade cut with clean forehead exposure and sleek down-permed sides',
+                    outfitUpper: 'Replace original clothes completely with a sharp tailored dark navy suit jacket, crisp white spread-collar dress shirt (top button undone for modern elegance)',
+                    outfitFull: 'Replace entire outfit with a sharp tailored dark navy suit, crisp white dress shirt, minimalist silver dress watch, tailored trousers, and polished black leather derby shoes'
+                },
+                '스트릿 & 트렌디': {
+                    hair: 'Modern trendy Korean textured layered leaf-cut / light wolf shadow perm with defined airy hair strands',
+                    outfitUpper: 'Replace original clothes completely with a structured charcoal cropped work jacket layered over a heavyweight white tee and subtle silver chain necklace',
+                    outfitFull: 'Replace entire outfit with a structured charcoal cropped jacket over a clean white heavyweight tee, relaxed wide-fit black cargo/denim trousers, and chunky leather sneakers'
+                }
+            };
+
+            const framingInstructions = {
+                '얼굴 위주': 'Focus on a dramatic close-up grooming transformation: salon-styled hair, neatly trimmed symmetrical eyebrows, clear hydrated glass-skin texture, sharpened jawline definition, and upgraded stylish collar/neckline visible at the shoulders.',
+                '상반신': 'Transform the full upper body: salon-styled hair, groomed eyebrows, clear glass-skin texture, upright confident shoulder posture, and complete replacement of original shirt/hoodie with the tailored layered outfit.',
+                '전신': 'Transform the entire head-to-toe look: salon-styled hair, groomed eyebrows, upright confident posture with improved body proportions, and complete outfit replacement from top to shoes.'
+            };
+
+            const spec = styleMakeoverSpecs[style] || styleMakeoverSpecs['댄디 & 깔끔함'];
+            const outfitPrompt = photoType === '전신' ? spec.outfitFull : spec.outfitUpper;
+            const framingPrompt = framingInstructions[photoType] || framingInstructions['상반신'];
+
+            const prompt = [
+                `Perform a dramatic, realistic, unmistakable professional Korean male makeover ("Before to After" transformation) on the man in this ${photoType} photo.`,
+                `DO NOT just brighten the photo. You MUST visibly transform his hair, eyebrows, skin texture, clothing, posture, and studio lighting while preserving his core facial identity.`,
+                `CRITICAL IDENTITY RULE: Strictly preserve the man's exact facial identity, bone structure, eye shape, nose, and likeness so he is unmistakably the same person after a real-world professional Korean styling session.`,
+                framingPrompt,
+                `MANDATORY VISIBLE CHANGES:`,
+                `1. SKIN TEXTURE & GLASS-SKIN REFINEMENT: Smooth out visible pores, acne scars, bumps, facial redness, dark circles, and greasy T-zone shine into clear, hydrated, matte-glow Korean skincare glass-skin texture while keeping natural realistic skin grain.`,
+                `2. HAIRSTYLE & BROW GROOMING: ${spec.hair}. Eliminate messy, flat, or overgrown hair. Trim and define eyebrows cleanly and symmetrically.`,
+                `3. COMPLETE WARDROBE REPLACEMENT: ${outfitPrompt}. Completely replace casual, wrinkled, or plain indoor clothes.`,
+                `4. POSTURE & EDITORIAL STUDIO LIGHTING: Straighten shoulders, sharpen jawline definition, apply soft editorial studio key-light with subtle bokeh background separation, and give him a subtle confident warm expression.`,
+                `Target concerns to resolve naturally: ${concerns}.`
+            ].join('\n');
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{
+                    role: "user",
+                    parts: [
+                        { text: prompt },
+                        {
+                            inlineData: {
+                                mimeType: mimeType,
+                                data: base64Data
+                            }
+                        }
+                    ]
+                }],
+                generationConfig: {
+                    responseModalities: ['IMAGE', 'TEXT']
+                }
+            };
+
+            const result = await fetchWithRetry(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+            if (!part || !part.inlineData?.data) {
+                throw new Error('애프터 이미지 데이터를 받지 못했습니다.');
+            }
+            return `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+        }
+
+        // Gemini 2.5 Flash를 활용한 맞춤형 스타일링 & 피부결 솔루션 리포트 생성
+        async function generateStylingReport(base64Data, mimeType, photoType, style, concerns) {
+            const prompt = [
+                `당신은 대한민국 최고의 남성 이미지 컨설턴트이자 피부·그루밍·패션 디렉터입니다.`,
+                `업로드된 남성 사진(${photoType})과 목표 스타일('${style}'), 고민 사항('${concerns}')을 바탕으로 모태솔로 남성이 호감형 비주얼로 현실에서 변신할 수 있는 체계적인 한국어 솔루션을 JSON 형식으로 작성하세요.`,
+                `반드시 아래 JSON 스키마 키 이름과 타입을 정확히 준수하세요:`,
+                `{`,
+                `  "summaryComment": "현재 인상의 장점과 ${style} 변환 시 기대되는 핵심 변화 총평 (2~3문장)",`,
+                `  "hairStyleName": "추천 헤어스타일 이름",`,
+                `  "hairReason": "얼굴형과 인상을 보완하는 이유 (2문장)",`,
+                `  "salonScript": "미용실 디자이너에게 그대로 보여줄 구체적 요청 멘트 (기장, 옆머리 다운펌, 앞머리 텍스처 포함)",`,
+                `  "eyebrowTip": "눈썹 정리 및 잔털 관리 구체적 방법",`,
+                `  "skincareMorning": "아침 세안, 수분, 자외선 차단 루틴 (성분/제품군 포함)",`,
+                `  "skincareNight": "저녁 클렌징, 모공·각질(BHA/PHA), 장벽 회복 루틴",`,
+                `  "skinTexturePro": "주간 홈케어 및 피부과 입문 시술(아쿠아필, 피코토닝 등) 추천 가이드",`,
+                `  "groomingExtra": "티 안 나는 남성용 파운데이션/톤업 로션 및 립밤 활용 팁",`,
+                `  "fashionFitRule": "${style} 스타일을 완성하는 핏(Fit)과 컬러 매칭 황금 비율 공식",`,
+                `  "fashionItems": ["필수 아이템 1", "필수 아이템 2", "필수 아이템 3", "필수 아이템 4"],`,
+                `  "postureTip": "거북목·라운드숄더 교정 및 핏이 살아나는 자세 팁",`,
+                `  "expressionTip": "어색하지 않은 미소와 눈맞춤 비언어 매력 팁",`,
+                `  "detailTip": "향수, 손톱, 구두/스니커즈 청결 등 디테일 매너",`,
+                `  "roadmap": [`,
+                `    { "week": "1주차", "title": "기초 정돈 & 미용실 방문", "tasks": ["미션1", "미션2", "미션3"] },`,
+                `    { "week": "2주차", "title": "피부결 루틴 & 눈썹 정착", "tasks": ["미션1", "미션2", "미션3"] },`,
+                `    { "week": "3주차", "title": "캡슐 옷장 세팅 & 핏 교정", "tasks": ["미션1", "미션2", "미션3"] },`,
+                `    { "week": "4주차", "title": "자세·표정 완성 & 실전 프로필", "tasks": ["미션1", "미션2", "미션3"] }`,
+                `  ]`,
+                `}`
+            ].join('\n');
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{
+                    role: "user",
+                    parts: [
+                        { text: prompt },
+                        {
+                            inlineData: {
+                                mimeType: mimeType,
+                                data: base64Data
+                            }
+                        }
+                    ]
+                }],
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            };
+
+            const result = await fetchWithRetry(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            const parsed = cleanAndParseJSON(text);
+            if (!parsed || !parsed.summaryComment || !Array.isArray(parsed.roadmap)) {
+                throw new Error('리포트 JSON 필드 불완전');
+            }
+            return parsed;
+        }
+
+        // 스타일별 고품질 폴백 리포트 데이터
+        function getFallbackSolutionReport(photoType, style, concerns) {
+            const presets = {
+                '댄디 & 깔끔함': {
+                    summaryComment: `본연의 선하고 단정한 이목구비를 살리면서, 뜬 옆머리를 다운펌으로 눌러주고 모공과 붉은기를 정돈한 매끈한 피부결을 완성하면 첫인상 호감도가 단번에 수직 상승합니다. 깔끔한 셔츠·니트 레이어드만 더해져도 신뢰감과 세련미를 동시에 갖춘 호감형 이미지가 완성됩니다.`,
+                    hairStyleName: '시스루 댄디컷 + 전체 다운펌',
+                    hairReason: '답답해 보이던 앞머리 숱을 가볍게 덜어내어 눈매가 또렷해 보이고, 옆머리를 두상에 밀착시켜 얼굴형이 훨씬 작고 갸름해 보입니다.',
+                    salonScript: '“전체적으로 깔끔한 시스루 댄디컷으로 부탁드려요. 옆머리는 뜨지 않게 다운펌으로 차분히 눌러주시고, 앞머리는 눈썹 살짝 덮는 기장에 이마가 20~30% 은은하게 비치도록 숱을 가볍게 질감 처리해 주세요.”',
+                    eyebrowTip: '눈썹칼로 눈썹 산 위쪽과 미간, 눈두덩이 아래 잔털만 정리해도 인상이 2배 또렷해집니다. 숱이 빈 뒷부분은 회갈색 아이브로우 펜슬로 결 방향대로 가볍게 채워주세요.',
+                    skincareMorning: '미온수 가벼운 세안 → 판테놀·히알루론산 수분 토너 패드로 피부결 정돈 → 산뜻한 수분 로션 → 백탁 없는 무기자차/혼합자차 선크림을 500원 동전 크기만큼 꼼꼼히 도포하세요.',
+                    skincareNight: '약산성 젤 클렌저 60초 세안 → 주 2~3회 BHA(살리실산) 또는 PHA 패드로 T존 모공·피지 케어 → 나이아신아마이드·시카 진정 세럼 → 세라마이드 보습 크림으로 유수분 밸런스를 고정하세요.',
+                    skinTexturePro: '주 1회 워시오프 클레이 팩으로 코와 나비존 블랙헤드를 비워내세요. 여드름 자국이나 모공 요철이 고민이라면 피부과 입문 시술인 ‘아쿠아필 + LDM 물방울 리프팅’ 1~2회만으로도 피부결이 즉각 매끈해집니다.',
+                    groomingExtra: '외출 전 남성용 내추럴 톤업 로션이나 비비크림을 완두콩 반 알만큼 턱과 볼 중앙에서 바깥쪽으로 얇게 펴 바르고, 색조가 은은한 남자 립밤으로 혈색을 살려주세요.',
+                    fashionFitRule: '상의는 어깨선이 정확히 맞거나 1~2cm 여유 있는 세미오버 핏을 선택하고, 하의는 발목 위로 떨어지는 테이퍼드 슬랙스를 매치해 다리가 길어 보이는 1:1.6 비율을 만드세요.',
+                    fashionItems: [
+                        '네이비 또는 차콜 싱글 블레이저 (어깨 패드가 과하지 않은 세미오버 핏)',
+                        '탄탄한 조직감의 화이트 크루넥 니트 & 옥스포드 셔츠',
+                        '주름이 잘 잡히고 핏이 떨어지는 차콜/블랙 테이퍼드 슬랙스',
+                        '군더더기 없는 화이트 레더 미니멀 스니커즈 (굽 3~4cm)'
+                    ],
+                    postureTip: '벽에 뒤통수·어깨·엉덩이·뒤꿈치를 붙이고 하루 3분씩 서는 연습을 하세요. 가슴을 15도 위로 열어준다는 느낌으로 어깨를 펴면 옷의 핏 자체가 달라집니다.',
+                    expressionTip: '거울을 보고 어금니를 살짝 뗀 상태에서 입꼬리만 3mm 올리는 연습을 하세요. 대화 시 상대방의 미간이나 한쪽 눈을 부드럽게 바라보며 고개를 천천히 끄덕이면 편안한 아우라가 생깁니다.',
+                    detailTip: '시트러스·우디 계열의 은은한 향수를 손목이 아닌 양쪽 귀 뒤와 옷 안쪽 안감에 1~2회만 분사하세요. 손톱은 항상 흰 부분이 1mm 이하로 짧고 단정하게 유지해야 합니다.'
+                },
+                '캐주얼 & 남친룩': {
+                    summaryComment: `부드럽고 다정한 인상을 극대화할 수 있는 마스크를 가지고 계십니다. 자연스러운 볼륨의 6:4 가르마 애즈펌과 맑고 균일한 수분광 피부결, 그리고 따뜻한 베이지·크림 톤의 니트/가디건 코디를 매치하면 누구나 호감을 느끼는 '현실 남친룩'의 정석이 완성됩니다.`,
+                    hairStyleName: '6:4 내추럴 애즈펌 + 사이드 다운펌',
+                    hairReason: '이마 중앙을 살짝 열어 답답함을 없애면서도 자연스러운 C컬 볼륨이 광대와 턱선을 부드럽게 감싸 다정하고 세련된 인상을 줍니다.',
+                    salonScript: '“이마가 너무 훤히 드러나지 않는 6:4 내추럴 애즈펌으로 해주세요. 앞머리 뿌리 볼륨은 살리고 끝은 자연스럽게 뻗치게 해주시되, 옆머리는 깔끔하게 다운펌으로 붙여주세요.”',
+                    eyebrowTip: '일자형에 가까운 부드러운 아치형으로 잔털을 정리하면 선한 눈매가 더욱 돋보입니다. 눈썹 빗으로 앞머리를 위쪽으로 빗어 결을 살려주세요.',
+                    skincareMorning: '약산성 폼클렌저로 유분기 제거 → 수분 진정 에센스 → 속건조를 잡아주는 수분 크림 → 자연스러운 광채가 도는 수분 선크림을 바릅니다.',
+                    skincareNight: '클렌징 워터/밀크로 선크림과 미세먼지 1차 세안 → 약산성 폼 2차 세안 → 판테놀·마데카소사이드 진정 앰플로 붉은기를 잠재우고 수분 팩 크림으로 마무리하세요.',
+                    skinTexturePro: '주 2회 효소 파우더 세안제로 묵은 각질을 부드럽게 녹여내면 다음 날 화장과 선크림이 들뜨지 않습니다. 볼 부위 홍조가 있다면 피부과 제네시스 레이저 또는 크라이오 진정 관리를 추천합니다.',
+                    groomingExtra: '입술 각질이 일어나지 않도록 자기 전 바세린이나 립 슬리핑 마스크를 듬뿍 바르고, 외출 시에는 무향 보습 립밤을 수시로 덧발라 깔끔한 인상을 유지하세요.',
+                    fashionFitRule: '전체 코디 컬러를 3가지 이하(아이보리·베이지·중청 데님 등)로 통일하는 톤온톤 매치를 활용하면 옷을 잘 입는다는 인상을 쉽게 줄 수 있습니다.',
+                    fashionItems: [
+                        '탄탄한 짜임의 오트밀/베이지 브이넥 니트 가디건',
+                        '구김이 적은 화이트 세미오버 옥스포드 셔츠',
+                        '워싱이 과하지 않은 스트레이트 핏 중청 데님 팬츠',
+                        '크림 또는 화이트 컬러의 깔끔한 캔버스/레더 스니커즈'
+                    ],
+                    postureTip: '주머니에 손을 넣거나 팔짱을 끼는 습관은 방어적이고 위축되어 보입니다. 걸을 때 시선을 정면 15m 앞을 향하게 두고 보폭을 평소보다 5cm만 넓혀 보세요.',
+                    expressionTip: '인사할 때 눈웃음과 함께 0.5초 먼저 미소를 지어보세요. 말을 천천히, 문장 끝을 흐리지 않고 또박또박 맺는 습관만으로도 신뢰감이 크게 올라갑니다.',
+                    detailTip: '비누 향이나 머스크 계열의 포근한 섬유유연제·바디미스트를 활용하세요. 가방은 백팩 대신 깔끔한 레더 크로스백이나 캔버스 토트백으로 바꾸면 전체 스타일이 완성됩니다.'
+                },
+                '댄디 비즈니스': {
+                    summaryComment: `이목구비의 윤곽이 분명하여 단정하게 정돈했을 때 지적이고 신뢰감 있는 아우라가 강하게 살아나는 타입입니다. 이마를 깔끔하게 드러내는 헤어와 모공·유분기가 정돈된 매트한 피부결, 몸에 딱 떨어지는 셋업 스타일링을 적용하면 성숙하고 능력 있는 남성미가 완성됩니다.`,
+                    hairStyleName: '소프트 아이비리그컷 / 사이드파트 포마드',
+                    hairReason: '이마 라인을 깔끔하게 노출해 이목구비의 입체감을 극대화하고, 깔끔한 커트 라인으로 세련되고 도시적인 이미지를 부여합니다.',
+                    salonScript: '“이마를 깔끔하게 드러내는 소프트 아이비리그 컷으로 부탁드립니다. 옆과 뒤는 상고로 깔끔하게 올려 치고 다운펌으로 눌러주시고, 윗머리는 왁스로 가볍게 세울 수 있을 정도의 기장만 남겨주세요.”',
+                    eyebrowTip: '눈썹 산의 각도를 살려 깔끔하게 정리하면 지적인 카리스마가 살아납니다. 스크류 브러쉬로 결을 정돈한 뒤 투명 브로우 픽서로 고정해 보세요.',
+                    skincareMorning: '젤 클렌저 세안 → 피지 조절 수분 토너 → 유분기가 적은 세범 컨트롤 로션 → 보송하게 마무리되는 선스틱 또는 선플루이드로 번들거림을 차단하세요.',
+                    skincareNight: '클렌징 오일로 코와 턱 피지 롤링 세안 → 약산성 폼클렌저 → 레티놀 또는 펩타이드 탄력·모공 세럼 → 가벼운 수분 젤 크림으로 탄탄한 피부결을 가꾸세요.',
+                    skinTexturePro: '모공 탄력과 피부결 매끈함을 위해 주 1회 각질 제거 패드를 사용하고, 피부과 피코프락셀이나 포텐자 모공 관리를 상담받아 보시면 흉터와 모공이 눈에 띄게 개선됩니다.',
+                    groomingExtra: '기름종이나 노세범 파우더를 휴대하여 오후 시간대 T존의 번들거림만 눌러주어도 하루 종일 방금 세안한 듯 깔끔한 인상을 유지할 수 있습니다.',
+                    fashionFitRule: '재킷의 어깨선과 소매 기장(셔츠 소매가 1~1.5cm 보이게)을 정확히 맞추는 것이 핵심입니다. 네이비·화이트·그레이의 클래식 컬러 조합으로 고급스러움을 연출하세요.',
+                    fashionItems: [
+                        '다크 네이비 테일러드 셋업 재킷 & 슬랙스',
+                        '구김 방지(논아이론) 화이트 & 스카이블루 드레스 셔츠',
+                        '메탈 또는 블랙 가죽 스트랩의 심플한 드레스 워치',
+                        '앞코가 날렵한 블랙 레더 더비 슈즈 또는 로퍼'
+                    ],
+                    postureTip: '앉아 있을 때 등받이에 기대어 눕지 말고, 엉덩이를 의자 깊숙이 넣은 뒤 허리를 곧게 세우세요. 양손을 테이블 위에 자연스럽게 올리면 여유롭고 당당한 태도가 드러납니다.',
+                    expressionTip: '상대방의 이야기를 들을 때 미간을 찌푸리지 않도록 주의하고, 눈썹 힘을 뺀 상태에서 입꼬리를 살짝 머금는 포커페이스를 유지하세요.',
+                    detailTip: '구두 앞코의 먼지와 주름을 항상 닦아두고, 바지 주머니에 지갑이나 휴대폰을 불룩하게 넣지 않는 것만으로도 세련된 디테일이 완성됩니다.'
+                },
+                '스트릿 & 트렌디': {
+                    summaryComment: `개성 있는 얼굴선과 분위기를 감각적인 트렌디 무드로 승화시킬 수 있는 잠재력이 높습니다. 가벼운 질감의 리프컷/쉐도우펌과 잡티 없이 정돈된 매끈한 피부결, 여유 있는 실루엣의 레이어드 코디가 결합되면 감각적이고 매력적인 분위기가 완성됩니다.`,
+                    hairStyleName: '텍스처 리프컷 / 소프트 쉐도우펌',
+                    hairReason: '자연스러운 층과 공기감 있는 컬이 얼굴 윤곽을 세련되게 보완하고, 트렌디한 감각을 가장 직관적으로 보여줍니다.',
+                    salonScript: '“뒷머리와 옆라인은 깔끔하게 연결되면서 앞머리와 윗머리에 가벼운 층과 컬감이 살아나는 소프트 리프컷(또는 쉐도우펌)으로 해주세요. 무겁지 않게 질감 처리를 많이 해주세요.”',
+                    eyebrowTip: '너무 얇지 않게 본연의 두께를 살리되, 눈썹 아래쪽 지저분한 잔털만 족집게나 눈썹칼로 정리해 자연스러우면서 세련된 느낌을 유지하세요.',
+                    skincareMorning: '미온수 세안 → 진정 수분 토너 → 가벼운 수분 앰플 → 백탁 없는 수분 선세럼으로 피부결을 촉촉하고 투명하게 정돈하세요.',
+                    skincareNight: '약산성 클렌저 세안 → 트러블 진정 및 모공 정돈 BHA 세럼 → 수분 장벽 크림을 듬뿍 발라 밤사이 피부결을 매끄럽게 회복시키세요.',
+                    skinTexturePro: '주 1~2회 수분 진정 마스크팩을 냉장 보관해 사용하면 모공 수축과 열감 진정에 탁월합니다. 피부과 압출 관리와 진정 재생 레이저를 병행하면 트러블 자국 없는 깨끗한 피부가 됩니다.',
+                    groomingExtra: '피부 톤을 자연스럽게 정리해 주는 남자 전용 톤업 선크림에 심플한 실버 링이나 목걸이 하나만 매치해도 세련된 인상이 완성됩니다.',
+                    fashionFitRule: '상·하의를 모두 크게 입기보다 크롭한 기장의 아우터(허리선 근처)에 와이드 핏 팬츠를 매치하는 ‘상단 하장(상체는 짧고 하체는 길게)’ 비율을 적용하세요.',
+                    fashionItems: [
+                        '차콜 또는 블랙 컬러의 크롭 워크 재킷 / 블루종',
+                        '넥라인이 탄탄하고 도톰한 화이트 헤비웨이트 반팔 티셔츠',
+                        '자연스럽게 떨어지는 와이드 핏 블랙 데님 또는 카고 팬츠',
+                        '볼륨감 있는 블랙/화이트 레더 청키 스니커즈'
+                    ],
+                    postureTip: '고개를 앞으로 빼는 거북목만 교정해도 스트릿 룩 특유의 여유로운 실루엣이 살아납니다. 어깨 힘을 빼고 턱을 살짝 당겨 시선을 정면에 두세요.',
+                    expressionTip: '무표정일 때 차가워 보이지 않도록 눈매에 힘을 풀고, 대화 중에는 리액션을 평소보다 1.2배 풍부하게 표현하면 친근하고 매력적인 반전 매력을 줄 수 있습니다.',
+                    detailTip: '우디·스모키 또는 세련된 머스크 계열 향수를 활용하고, 옷의 보풀과 신발 밑창 오염을 주기적으로 관리해 깔끔한 트렌디함을 유지하세요.'
+                }
+            };
+
+            const base = presets[style] || presets['댄디 & 깔끔함'];
+            const concernNote = concerns && concerns !== '전반적인 호감형 이미지 개선'
+                ? ` 특히 고민하신 '${concerns}' 부분을 집중 보완할 수 있도록 루틴을 구성했습니다.`
+                : '';
+
+            return {
+                ...base,
+                summaryComment: base.summaryComment + concernNote,
+                roadmap: [
+                    {
+                        week: '1주차',
+                        title: '헤어 & 눈썹 리셋',
+                        tasks: [
+                            `미용실 예약 후 '${base.hairStyleName}' 요청 멘트 보여주기`,
+                            '눈썹칼로 미간·눈두덩이 주변 잔털 정리하기',
+                            '약산성 클렌저 & 보습 크림 구매 후 아침/저녁 세안 시작'
+                        ]
+                    },
+                    {
+                        week: '2주차',
+                        title: '피부결 집중 개선 루틴',
+                        tasks: [
+                            '매일 아침 자외선 차단제 정량 도포 습관화',
+                            '주 2회 BHA/PHA 모공·각질 케어 및 수분 진정 케어 실행',
+                            '자연스러운 톤업 로션 & 보습 립밤 테스트'
+                        ]
+                    },
+                    {
+                        week: '3주차',
+                        title: '캡슐 옷장 & 핏 교정',
+                        tasks: [
+                            '늘어난 티셔츠·낡은 바지 과감히 정리하기',
+                            '추천 필수 기본 아이템 4가지 핏 맞춰 구매하기',
+                            '전신 거울 앞에서 상·하의 비율 및 컬러 매치 점검'
+                        ]
+                    },
+                    {
+                        week: '4주차',
+                        title: '자세·표정 완성 & 실전',
+                        tasks: [
+                            '하루 3분 벽 기대기 자세 교정 & 자연스러운 미소 연습',
+                            '은은한 데일리 향수 및 디테일 청결(손톱·신발) 점검',
+                            '변신한 스타일로 자연광에서 새로운 프로필 사진 촬영'
+                        ]
+                    }
+                ]
+            };
+        }
+
+        // 분석 실행 버튼 핸들러
+        analyzeBtn.addEventListener('click', async () => {
+            if (!uploadedImageBase64) {
+                showToast('먼저 사진을 업로드하거나 [샘플 사진으로 바로 테스트]를 눌러주세요!', 'error');
+                dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const concernInput = document.getElementById('user-concern');
+            const concernText = (concernInput && concernInput.value.trim()) ? concernInput.value.trim() : '전반적인 호감형 이미지 개선';
+
+            // UI 로딩 상태 전환
+            analyzeBtn.disabled = true;
+            analyzeBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            resultsWrapper.classList.add('hidden');
+            fallbackBanner.classList.add('hidden');
+            loadingSection.classList.remove('hidden');
+            loadingBar.style.width = '25%';
+            loadingTitle.textContent = 'AI 스타일리스트가 얼굴형·피부결·체형을 분석 중입니다...';
+            loadingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            let usedFallback = false;
+            let afterDataUrl = null;
+            let reportData = null;
+
+            const progressTimer = setTimeout(() => {
+                loadingBar.style.width = '68%';
+                loadingTitle.textContent = `피부결 정돈 및 '${selectedStyle}' 애프터 비주얼을 합성하고 있습니다...`;
+            }, 900);
+
+            try {
+                const afterImagePromise = generateAfterImage(uploadedImageBase64, uploadedMimeType, selectedPhotoType, selectedStyle, concernText)
+                    .catch(async (err) => {
+                        console.warn('[GENTLEMAN AI] 이미지 생성 API 폴백 동작:', err);
+                        usedFallback = true;
+                        return await applyDramaticMakeoverFallback(imagePreview.src, selectedStyle, selectedPhotoType);
+                    });
+
+                const reportPromise = generateStylingReport(uploadedImageBase64, uploadedMimeType, selectedPhotoType, selectedStyle, concernText)
+                    .catch((err) => {
+                        console.warn('[GENTLEMAN AI] 솔루션 리포트 API 폴백 동작:', err);
+                        usedFallback = true;
+                        return getFallbackSolutionReport(selectedPhotoType, selectedStyle, concernText);
+                    });
+
+                [afterDataUrl, reportData] = await Promise.all([afterImagePromise, reportPromise]);
+
+                clearTimeout(progressTimer);
+                loadingBar.style.width = '100%';
+                generatedAfterDataUrl = afterDataUrl;
+
+                renderResults(afterDataUrl, reportData);
+
+                if (usedFallback) {
+                    fallbackBanner.classList.remove('hidden');
+                }
+
+                setTimeout(() => {
+                    loadingSection.classList.add('hidden');
+                    resultsWrapper.classList.remove('hidden');
+                    initComparisonSlider();
+                    resultsWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    showToast('AI 외모 변환 및 맞춤 솔루션 분석이 완료되었습니다!', 'success');
+                }, 300);
+
+            } catch (criticalError) {
+                clearTimeout(progressTimer);
+                console.error('[GENTLEMAN AI] 예외 복구:', criticalError);
+                afterDataUrl = await applyDramaticMakeoverFallback(imagePreview.src, selectedStyle, selectedPhotoType);
+                reportData = getFallbackSolutionReport(selectedPhotoType, selectedStyle, concernText);
+                generatedAfterDataUrl = afterDataUrl;
+                renderResults(afterDataUrl, reportData);
+                fallbackBanner.classList.remove('hidden');
+
+                loadingSection.classList.add('hidden');
+                resultsWrapper.classList.remove('hidden');
+                initComparisonSlider();
+                resultsWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                showToast('스튜디오 보정 모드로 맞춤 리포트가 생성되었습니다.', 'info');
+            } finally {
+                analyzeBtn.disabled = false;
+                analyzeBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+        });
+
+        // 결과 화면 렌더링
+        function renderResults(afterDataUrl, data) {
+            const beforeSrc = imagePreview.src;
+            document.getElementById('before-img').src = beforeSrc;
+            document.getElementById('after-img').src = afterDataUrl;
+            document.getElementById('applied-style-badge').textContent = `피부결 & ${selectedStyle} 적용`;
+            const outfitCallout = document.getElementById('callout-outfit-label');
+            if (outfitCallout) {
+                outfitCallout.textContent = `${selectedStyle} 맞춤 착장`;
+            }
+
+            // 총평
+            document.getElementById('summary-comment').textContent = data.summaryComment || '';
+
+            // 1. 헤어 & 눈썹
+            document.getElementById('hair-style-name').textContent = data.hairStyleName || '';
+            document.getElementById('hair-reason').textContent = data.hairReason || '';
+            document.getElementById('salon-script').textContent = data.salonScript || '';
+            document.getElementById('eyebrow-tip').textContent = data.eyebrowTip || '';
+
+            // 2. 피부결 & 그루밍
+            document.getElementById('skincare-morning').textContent = data.skincareMorning || '';
+            document.getElementById('skincare-night').textContent = data.skincareNight || '';
+            document.getElementById('skin-texture-pro').textContent = data.skinTexturePro || '';
+            document.getElementById('grooming-extra').textContent = data.groomingExtra || '';
+
+            // 3. 패션 & 핏
+            document.getElementById('fashion-fit-rule').textContent = data.fashionFitRule || '';
+            const itemsList = document.getElementById('fashion-items-list');
+            itemsList.innerHTML = '';
+            (data.fashionItems || []).forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2';
+                li.innerHTML = `<i class="fa-solid fa-check text-gold-600 mt-1 text-xs"></i><span>${escapeHtml(item)}</span>`;
+                itemsList.appendChild(li);
+            });
+
+            // 4. 자세 & 표정
+            document.getElementById('posture-tip').textContent = data.postureTip || '';
+            document.getElementById('expression-tip').textContent = data.expressionTip || '';
+            document.getElementById('detail-tip').textContent = data.detailTip || '';
+
+            // 5. 4주 로드맵 렌더링
+            renderRoadmap(data.roadmap || []);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // 4주 실천 로드맵 & 체크리스트 진행률
+        function renderRoadmap(roadmap) {
+            const grid = document.getElementById('roadmap-grid');
+            grid.innerHTML = '';
+
+            roadmap.forEach((weekObj, wIdx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-800/90 border border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between space-y-3';
+
+                const tasksHtml = (weekObj.tasks || []).map((task, tIdx) => {
+                    const id = `task-${wIdx}-${tIdx}`;
+                    return `
+                        <label for="${id}" class="flex items-start gap-2.5 cursor-pointer group">
+                            <input type="checkbox" id="${id}" onchange="updateRoadmapProgress()" class="roadmap-checkbox mt-1 w-4 h-4 rounded accent-amber-400 cursor-pointer">
+                            <span class="text-xs text-slate-300 group-hover:text-white leading-relaxed transition-colors">${escapeHtml(task)}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-extrabold text-xs">${escapeHtml(weekObj.week)}</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm mb-3">${escapeHtml(weekObj.title)}</h4>
+                        <div class="space-y-2.5">${tasksHtml}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            updateRoadmapProgress();
+        }
+
+        function updateRoadmapProgress() {
+            const checkboxes = document.querySelectorAll('.roadmap-checkbox');
+            const total = checkboxes.length;
+            let checked = 0;
+            checkboxes.forEach(cb => {
+                const labelText = cb.nextElementSibling;
+                if (cb.checked) {
+                    checked++;
+                    if (labelText) labelText.classList.add('line-through', 'text-slate-500');
+                } else {
+                    if (labelText) labelText.classList.remove('line-through', 'text-slate-500');
+                }
+            });
+            const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+            const progText = document.getElementById('roadmap-progress');
+            const progBar = document.getElementById('roadmap-progress-bar');
+            if (progText) progText.textContent = `${pct}%`;
+            if (progBar) progBar.style.width = `${pct}%`;
+        }
+        window.updateRoadmapProgress = updateRoadmapProgress;
+
+        // 비포 & 애프터 인터랙티브 슬라이더 제어
+        let sliderInitialized = false;
+        function setSliderPosition(pct) {
+            const clamped = Math.max(0, Math.min(100, pct));
+            const beforeOverlay = document.getElementById('before-overlay');
+            const sliderHandle = document.getElementById('slider-handle');
+            if (beforeOverlay) beforeOverlay.style.width = `${clamped}%`;
+            if (sliderHandle) sliderHandle.style.left = `${clamped}%`;
+        }
+
+        window.setSliderPreset = function(pct) {
+            setSliderPosition(pct);
+        };
+
+        function initComparisonSlider() {
+            const box = document.getElementById('comparison-box');
+            const beforeImg = document.getElementById('before-img');
+            if (!box || !beforeImg) return;
+
+            const syncImageWidth = () => {
+                beforeImg.style.width = `${box.offsetWidth}px`;
+            };
+            syncImageWidth();
+            setSliderPosition(50);
+
+            if (sliderInitialized) return;
+            sliderInitialized = true;
+
+            window.addEventListener('resize', syncImageWidth);
+
+            let isDragging = false;
+            const updateFromClientX = (clientX) => {
+                const rect = box.getBoundingClientRect();
+                if (rect.width <= 0) return;
+                const pct = ((clientX - rect.left) / rect.width) * 100;
+                setSliderPosition(pct);
+            };
+
+            box.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                updateFromClientX(e.clientX);
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                updateFromClientX(e.clientX);
+            });
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            box.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches[0]) {
+                    isDragging = true;
+                    updateFromClientX(e.touches[0].clientX);
+                }
+            }, { passive: true });
+            box.addEventListener('touchmove', (e) => {
+                if (!isDragging || !e.touches || !e.touches[0]) return;
+                updateFromClientX(e.touches[0].clientX);
+            }, { passive: true });
+            box.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+        }
+
+        // 변신 포인트 하이라이트 핀 토글
+        window.toggleMakeoverCallouts = function() {
+            const callouts = document.getElementById('makeover-callouts');
+            const btn = document.getElementById('toggle-callouts-btn');
+            if (!callouts || !btn) return;
+            const isHidden = callouts.classList.toggle('opacity-0');
+            if (isHidden) {
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash mr-1"></i>변신 포인트 핀 OFF';
+                btn.classList.remove('bg-navy-900', 'text-gold-400');
+                btn.classList.add('bg-slate-200', 'text-slate-600');
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-eye mr-1"></i>변신 포인트 핀 ON';
+                btn.classList.add('bg-navy-900', 'text-gold-400');
+                btn.classList.remove('bg-slate-200', 'text-slate-600');
+            }
+        };
+
+        // 미용실 요청 멘트 복사 기능 (execCommand 사용)
+        function copySalonScript() {
+            const scriptEl = document.getElementById('salon-script');
+            if (!scriptEl) return;
+            const text = scriptEl.textContent.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('미용실 요청 멘트가 클립보드에 복사되었습니다!', 'success');
+            } catch (err) {
+                showToast('복사에 실패했습니다. 직접 드래그하여 복사해 주세요.', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+        window.copySalonScript = copySalonScript;
+
+        // 애프터 이미지 다운로드 기능
+        document.getElementById('download-after-btn').addEventListener('click', () => {
+            if (!generatedAfterDataUrl) {
+                showToast('저장할 애프터 이미지가 아직 생성되지 않았습니다.', 'error');
+                return;
+            }
+            const link = document.createElement('a');
+            link.href = generatedAfterDataUrl;
+            link.download = `GENTLEMAN_AI_AFTER_${Date.now()}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('애프터 변환 이미지가 저장되었습니다!', 'success');
+        });
+    </script>
+</body>
+</html>
